@@ -1,10 +1,13 @@
 package com.ext.android_globalloaderoverlay
 
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.ext.globalloader.GlobalLoader
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -16,5 +19,10 @@ class MainActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+        GlobalLoader.show(this)
+
+        Handler(Looper.getMainLooper()).postDelayed({
+            GlobalLoader.hide()
+        }, 3000)
     }
 }
