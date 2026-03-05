@@ -1,5 +1,6 @@
 package com.ext.android_globalloaderoverlay
 
+import android.graphics.Color
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -19,6 +20,8 @@ class MainActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+        GlobalLoader.setLoaderColor(Color.WHITE)
+        GlobalLoader.setBackgroundColor(Color.parseColor("#99000000"))
         GlobalLoader.show(this)
 
         Handler(Looper.getMainLooper()).postDelayed({
